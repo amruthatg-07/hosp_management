@@ -1,0 +1,885 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#176b87">
+  <title>Hospital Management System</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="topbar">
+    <a class="logo" href="#" aria-label="Hospital Management System home">
+      <span class="logo-mark" aria-hidden="true">+</span>
+      <span>Hospital Management System</span>
+    </a>
+    <div class="admin-info">Hospital Administration Portal | Administrator</div>
+  </header>
+
+  <div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" aria-label="Main navigation">
+      <nav>
+        <ul>
+          <li>
+            <a href="#dashboard" class="nav-link active"
+               data-section="dashboard" aria-current="page">
+              Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="#patients" class="nav-link" data-section="patients">
+              Patients
+            </a>
+          </li>
+          <li>
+            <a href="#doctors" class="nav-link" data-section="doctors">
+              Doctors
+            </a>
+          </li>
+          <li>
+            <a href="#appointments" class="nav-link" data-section="appointments">
+              Appointments
+            </a>
+          </li>
+          <li>
+            <a href="#billing" class="nav-link" data-section="billing">
+              Billing
+            </a>
+          </li>
+
+          <li>
+            <a href="#reports" class="nav-link" data-section="reports">
+              Reports & Analytics
+            </a>
+          </li> 
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- DASHBOARD -->
+      
+<!-- ==========================================
+     HOSPITAL ADMINISTRATION DASHBOARD
+=========================================== -->
+
+<section id="dashboard" class="content-section active">
+
+    <!-- DASHBOARD HEADER -->
+
+    <div class="page-header">
+        <div>
+            <h1>Hospital Administration Dashboard</h1>
+            <p>Daily hospital operations and administration overview</p>
+        </div>
+    </div>
+
+
+    <!-- OPERATIONAL STATISTICS -->
+
+    <div class="stats-container">
+
+        <article class="stat-card">
+            <h2>Total Patients</h2>
+            <p id="totalPatients">0</p>
+        </article>
+
+        <article class="stat-card">
+            <h2>Registered Doctors</h2>
+            <p id="totalDoctors">0</p>
+        </article>
+
+        <article class="stat-card">
+            <h2>Today's Appointments</h2>
+            <p id="todayAppointments">0</p>
+        </article>
+
+        <article class="stat-card">
+            <h2>Pending Appointments</h2>
+            <p id="pendingAppointments">0</p>
+        </article>
+
+    </div>
+
+
+    <!-- QUICK ADMINISTRATIVE ACTIONS -->
+
+    <div class="section-container">
+
+        <h2>Quick Administrative Actions</h2>
+
+        <div class="quick-actions">
+
+            <button
+                type="button"
+                class="action-btn"
+                data-open-form="patientFormContainer"
+                data-section="patients">
+                + Register Patient
+            </button>
+
+            <button
+                type="button"
+                class="action-btn"
+                data-open-form="doctorFormContainer"
+                data-section="doctors">
+                + Register Doctor
+            </button>
+
+            <button
+                type="button"
+                class="action-btn"
+                data-open-form="appointmentFormContainer"
+                data-section="appointments">
+                + Book Appointment
+            </button>
+
+            <button
+                type="button"
+                class="action-btn"
+                data-open-form="billingFormContainer"
+                data-section="billing">
+                + Create Bill
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- TODAY'S APPOINTMENT SCHEDULE -->
+
+    <div class="section-container">
+
+        <h2>Today's Appointment Schedule</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Appointment ID</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="todayAppointmentsBody">
+
+                    <tr>
+                        <td colspan="5" class="empty-message">
+                            No appointments scheduled for today.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- RECENT PATIENT REGISTRATIONS -->
+
+    <div class="section-container">
+
+        <h2>Recently Registered Patients</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Patient Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Contact Number</th>
+                    </tr>
+                </thead>
+
+                <tbody id="recentPatientsBody">
+
+                    <tr>
+                        <td colspan="5" class="empty-message">
+                            No patient registrations available.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- DOCTOR AVAILABILITY -->
+
+    <div class="section-container">
+
+        <h2>Doctor Schedule Overview</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Doctor ID</th>
+                        <th>Doctor Name</th>
+                        <th>Specialization</th>
+                        <th>Today's Appointments</th>
+                        <th>Schedule Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="doctorScheduleBody">
+
+                    <tr>
+                        <td colspan="5" class="empty-message">
+                            Doctor schedule information unavailable.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- ADMINISTRATIVE ALERTS -->
+
+    <div class="section-container">
+
+        <h2>Administrative Alerts</h2>
+
+        <div id="adminAlerts">
+
+            <p>Loading administrative alerts...</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+           
+            
+
+      <!-- PATIENT MANAGEMENT -->
+      <section id="patients" class="content-section">
+
+        <div class="page-header">
+          <div>
+            <h1>Patient Management</h1>
+            <p>Register and view patient records</p>
+          </div>
+
+          <button type="button" class="primary-btn" id="addPatientBtn">
+            + Add Patient
+          </button>
+        </div>
+
+        <div class="section-container">
+
+          <label class="sr-only" for="patientSearch">
+            Search patients
+          </label>
+
+          <input type="search" id="patientSearch"
+            class="search-input"
+            placeholder="Search patients by name or ID...">
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Patient ID</th>
+                  <th>Name</th>
+                  <th>Age</th>
+                  <th>Gender</th>
+                  <th>Phone</th>
+                  <th>Address</th>
+                  <th>Admin Actions</th>
+                </tr>
+              </thead>
+
+              <tbody id="patientTableBody">
+                <tr>
+                  <td colspan="7" class="empty-message">
+                    No patient records available.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+        <!-- ADD PATIENT FORM -->
+        <div id="patientFormContainer"
+          class="form-container" hidden>
+
+          <h2>Add Patient</h2>
+
+          <form id="patientForm">
+
+            <label>
+              Patient name
+              <input type="text" name="name"
+                maxlength="100" autocomplete="name" required>
+            </label>
+
+            <label>
+              Age
+              <input type="number" name="age"
+                min="1" max="125" required>
+            </label>
+
+            <label>
+              Gender
+              <select name="gender" required>
+                <option value="">Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+
+            <label>
+              Phone number
+              <input type="tel" name="phone"
+                maxlength="15" autocomplete="tel" required>
+            </label>
+
+            <label class="full-width">
+              Address
+              <textarea name="address"
+                rows="3" maxlength="500"></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="primary-btn">
+                Save Patient
+              </button>
+
+              <button type="button" class="cancel-btn"
+                data-form="patientFormContainer">
+                Cancel
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+      </section>
+
+      <!-- DOCTOR MANAGEMENT -->
+      <section id="doctors" class="content-section">
+
+        <div class="page-header">
+          <div>
+            <h1>Doctor Management</h1>
+            <p>Register and view doctor records</p>
+          </div>
+
+          <button type="button" class="primary-btn" id="addDoctorBtn">
+            + Add Doctor
+          </button>
+        </div>
+
+        <div class="section-container">
+
+          <label class="sr-only" for="doctorSearch">
+            Search doctors
+          </label>
+
+          <input type="search" id="doctorSearch"
+            class="search-input"
+            placeholder="Search doctors by name or specialization...">
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Doctor ID</th>
+                  <th>Name</th>
+                  <th>Specialization</th>
+                  <th>Phone</th>
+                  <th>Consultation Fee</th>
+                  <th>Admin Actions</th>
+                </tr>
+              </thead>
+
+              <tbody id="doctorTableBody">
+                <tr>
+                  <td colspan="6" class="empty-message">
+                    No doctor records available.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+        <!-- ADD DOCTOR FORM -->
+        <div id="doctorFormContainer"
+          class="form-container" hidden>
+
+          <h2>Add Doctor</h2>
+
+          <form id="doctorForm">
+
+            <label>
+              Doctor name
+              <input type="text" name="name"
+                maxlength="100" required>
+            </label>
+
+            <label>
+              Specialization
+              <input type="text" name="specialization"
+                maxlength="100" required>
+            </label>
+
+            <label>
+              Phone number
+              <input type="tel" name="phone"
+                maxlength="15" required>
+            </label>
+
+            <label>
+              Consultation fee (₹)
+              <input type="number" name="consultation_fee"
+                min="0" step="0.01" required>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="primary-btn">
+                Save Doctor
+              </button>
+
+              <button type="button" class="cancel-btn"
+                data-form="doctorFormContainer">
+                Cancel
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+      </section>
+
+      <!-- APPOINTMENT MANAGEMENT -->
+      <section id="appointments" class="content-section">
+
+        <div class="page-header">
+          <div>
+            <h1>Appointment Management</h1>
+            <p>Schedule and view appointments</p>
+          </div>
+
+          <button type="button" class="primary-btn"
+            id="addAppointmentBtn">
+            + Book Appointment
+          </button>
+        </div>
+
+        <div class="section-container">
+
+          <label class="sr-only" for="appointmentSearch">
+            Search appointments
+          </label>
+
+          <input type="search" id="appointmentSearch"
+            class="search-input"
+            placeholder="Search appointments...">
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Appointment ID</th>
+                  <th>Patient</th>
+                  <th>Doctor</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Status</th>
+                  <th>Admin Actions</th>
+                </tr>
+              </thead>
+
+              <tbody id="appointmentTableBody">
+                <tr>
+                  <td colspan="7" class="empty-message">
+                    No appointment records available.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+        <!-- BOOK APPOINTMENT FORM -->
+        <div id="appointmentFormContainer"
+          class="form-container" hidden>
+
+          <h2>Book Appointment</h2>
+
+          <form id="appointmentForm">
+
+            <label>
+              Patient
+              <select name="patient_id"
+                id="appointmentPatient" required>
+                <option value="">Select patient</option>
+              </select>
+            </label>
+
+            <label>
+              Doctor
+              <select name="doctor_id"
+                id="appointmentDoctor" required>
+                <option value="">Select doctor</option>
+              </select>
+            </label>
+
+            <label>
+              Appointment date
+              <input type="date"
+                name="appointment_date" required>
+            </label>
+
+            <label>
+              Appointment time
+              <input type="time"
+                name="appointment_time" required>
+            </label>
+
+            <label>
+              Status
+              <select name="status" required>
+                <option value="Scheduled">Scheduled</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="primary-btn">
+                Save Appointment
+              </button>
+
+              <button type="button" class="cancel-btn"
+                data-form="appointmentFormContainer">
+                Cancel
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+      </section>
+
+      <!-- BILLING MANAGEMENT -->
+      <section id="billing" class="content-section">
+
+        <div class="page-header">
+          <div>
+            <h1>Billing Management</h1>
+            <p>Create and view patient bills</p>
+          </div>
+
+          <button type="button" class="primary-btn" id="addBillBtn">
+            + Create Bill
+          </button>
+        </div>
+
+        <div class="section-container">
+
+          <label class="sr-only" for="billingSearch">
+            Search bills
+          </label>
+
+          <input type="search" id="billingSearch"
+            class="search-input"
+            placeholder="Search bills by patient or bill ID...">
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Bill ID</th>
+                  <th>Patient</th>
+                  <th>Appointment ID</th>
+                  <th>Amount</th>
+                  <th>Bill Date</th>
+                  <th>Payment Status</th>
+                  <th>Admin Actions</th>
+                </tr>
+              </thead>
+
+              <tbody id="billingTableBody">
+                <tr>
+                  <td colspan="7" class="empty-message">
+                    No billing records available.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+        <!-- CREATE BILL FORM -->
+        <div id="billingFormContainer"
+          class="form-container" hidden>
+
+          <h2>Create Bill</h2>
+
+          <form id="billingForm">
+
+            <label>
+              Patient
+              <select name="patient_id"
+                id="billingPatient" required>
+                <option value="">Select patient</option>
+              </select>
+            </label>
+
+            <label>
+              Appointment
+              <select name="appointment_id"
+                id="billingAppointment" required>
+                <option value="">Select appointment</option>
+              </select>
+            </label>
+
+            <label>
+              Amount (₹)
+              <input type="number" name="amount"
+                min="0" step="0.01" required>
+            </label>
+
+            <label>
+              Bill date
+              <input type="date" name="bill_date" required>
+            </label>
+
+            <label>
+              Payment status
+              <select name="payment_status" required>
+                <option value="Pending">Pending</option>
+                <option value="Paid">Paid</option>
+              </select>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="primary-btn">
+                Save Bill
+              </button>
+
+              <button type="button" class="cancel-btn"
+                data-form="billingFormContainer">
+                Cancel
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+      </section>
+
+<!-- ==========================================
+     REPORTS AND ANALYTICS - ADMIN SECTION
+=========================================== -->
+
+<section id="reports" class="content-section">
+
+    <div class="page-header">
+        <div>
+            <h1>Reports & Analytics</h1>
+            <p>Hospital performance, financial reports and administrative insights</p>
+        </div>
+    </div>
+
+    <!-- REPORT 1: HOSPITAL OVERVIEW -->
+
+    <div class="section-container">
+        <h2>1. Hospital Operational Overview</h2>
+        <p>Summary of hospital activities and financial performance.</p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Total Patients</th>
+                        <th>Total Doctors</th>
+                        <th>Total Appointments</th>
+                        <th>Completed Appointments</th>
+                        <th>Scheduled Appointments</th>
+                        <th>Total Billed</th>
+                        <th>Paid Revenue</th>
+                        <th>Outstanding Amount</th>
+                    </tr>
+                </thead>
+                <tbody id="operationalReportBody">
+                    <tr>
+                        <td colspan="8" class="empty-message">
+                            Report data will appear here.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- REPORT 2: DOCTOR PERFORMANCE -->
+
+    <div class="section-container">
+        <h2>2. Doctor Performance Report</h2>
+        <p>Appointment workload and paid revenue by doctor.</p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Doctor ID</th>
+                        <th>Doctor Name</th>
+                        <th>Specialization</th>
+                        <th>Total Appointments</th>
+                        <th>Completed Appointments</th>
+                        <th>Paid Revenue</th>
+                        <th>Performance Rank</th>
+                    </tr>
+                </thead>
+                <tbody id="doctorPerformanceBody">
+                    <tr>
+                        <td colspan="7" class="empty-message">
+                            Report data will appear here.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- REPORT 3: OUTSTANDING BILLS -->
+
+    <div class="section-container">
+        <h2>3. Outstanding Payments Report</h2>
+        <p>Patients with pending payments and their outstanding amounts.</p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Patient Name</th>
+                        <th>Phone</th>
+                        <th>Pending Bills</th>
+                        <th>Outstanding Amount</th>
+                    </tr>
+                </thead>
+                <tbody id="outstandingBillsBody">
+                    <tr>
+                        <td colspan="5" class="empty-message">
+                            Report data will appear here.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- REPORT 4: MONTHLY REVENUE -->
+
+    <div class="section-container">
+        <h2>4. Monthly Revenue Analysis</h2>
+        <p>Monthly income, previous-month comparison and cumulative revenue.</p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Total Revenue</th>
+                        <th>Paid Revenue</th>
+                        <th>Previous Month Revenue</th>
+                        <th>Revenue Difference</th>
+                        <th>Cumulative Revenue</th>
+                    </tr>
+                </thead>
+                <tbody id="monthlyRevenueBody">
+                    <tr>
+                        <td colspan="6" class="empty-message">
+                            Report data will appear here.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- REPORT 5: DATABASE VALIDATION -->
+
+    <div class="section-container">
+        <h2>5. Database Integrity & Validation</h2>
+        <p>Automatic billing validation and database protection.</p>
+
+        <div class="quick-actions">
+            <button type="button" class="action-btn"
+                    id="checkBillingIntegrityBtn">
+                Check Billing Integrity
+            </button>
+
+            <button type="button" class="action-btn"
+                    id="viewDatabaseTriggersBtn">
+                View Database Triggers
+            </button>
+        </div>
+
+        <div id="integrityReportMessage" role="status"
+             aria-live="polite">
+            Database validation results will appear here.
+        </div>
+    </div>
+
+    </section>
+
+
+    </main>
+  </div>
+
+  <!-- APPLICATION MESSAGES -->
+  <div id="appMessage"
+    class="app-message"
+    role="status"
+    aria-live="polite"
+    hidden>
+  </div>
+
+</body>
+</html>
