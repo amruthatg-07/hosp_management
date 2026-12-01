@@ -1,7 +1,7 @@
 /* HOSPITAL MANAGEMENT SYSTEM - ADMIN FRONTEND
    Uses the Node/Express API in backend/server.js.
 */
-const API_BASE = "http://localhost:3000/api";
+const API_BASE = "https://hospital-management-backend-6sir.onrender.com/api";
 const state = { patients: [], doctors: [], appointments: [], bills: [] };
 const formConfig = {
   patientForm: { collection: "patients", container: "patientFormContainer" },
